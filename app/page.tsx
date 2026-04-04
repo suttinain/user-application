@@ -11,8 +11,10 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -32,6 +34,7 @@ export default function Home() {
     }
 
     localStorage.setItem("jwt", await res.text());
+    router.push("/teacher");
   };
 
   return (
